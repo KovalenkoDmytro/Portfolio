@@ -71,6 +71,56 @@ describe('Project detail pages', () => {
     expect(html).not.toContain('/api/tickers');
   });
 
+  it('renders the TrackFlow gallery from the App Store screenshots at their native size', async () => {
+    const trackflow = findProject('trackflow');
+    const gallery = trackflow?.gallery ?? [];
+    expect(gallery.map(group => group.title)).toEqual(['Dashboard', 'Platforms', 'App Store listing']);
+    const shots = gallery.flatMap(group => group.shots);
+    expect(shots).toHaveLength(7);
+    expect(trackflow?.gallerySize).toEqual({ width: 1600, height: 900 });
+    for (const shot of shots) expect(existsSync(join(process.cwd(), 'public', shot.src))).toBe(true);
+    expect(existsSync(join(process.cwd(), 'public', 'works', 'trackflow.webp'))).toBe(true);
+    const html = renderToStaticMarkup(<ThemeProvider theme={theme}>{await ProjectPage({ params: Promise.resolve({ slug: 'trackflow' }) })}</ThemeProvider>);
+    expect(html).toContain('id="screenshots-title"');
+    for (const shot of shots) {
+      const img = html.match(new RegExp(`<img[^>]*alt="${shot.alt}"[^>]*>`))?.[0];
+      expect(img).toBeDefined();
+      expect(img).toContain('loading="lazy"');
+      expect(img).toContain('width="1600"');
+      expect(html).toContain(`aria-label="Enlarge screenshot: ${shot.caption.replaceAll('&', '&amp;')}"`);
+    }
+    for (const heading of ['Event capture', 'Platform integrations', 'Merchant dashboard', 'Monitoring, security and privacy']) expect(html).toContain(`>${heading}</h3>`);
+    expect(html).toContain('TikTok');
+    expect(JSON.stringify(trackflow)).not.toContain('@');
+  });
+
+  it('renders the ChangeTrail gallery from the plugin screenshots at their native size', async () => {
+    const changetrail = findProject('changetrail');
+    const gallery = changetrail?.gallery ?? [];
+    expect(gallery.map(group => group.title)).toEqual(['Activity log', 'Devices', 'Settings and access']);
+    const shots = gallery.flatMap(group => group.shots);
+    expect(shots).toHaveLength(9);
+    expect(changetrail?.gallerySize).toEqual({ width: 1400, height: 782 });
+    for (const shot of shots) expect(existsSync(join(process.cwd(), 'public', shot.src))).toBe(true);
+    expect(existsSync(join(process.cwd(), 'public', 'works', 'changetrail.webp'))).toBe(true);
+    const html = renderToStaticMarkup(<ThemeProvider theme={theme}>{await ProjectPage({ params: Promise.resolve({ slug: 'changetrail' }) })}</ThemeProvider>);
+    expect(html).toContain('id="screenshots-title"');
+    for (const shot of shots) {
+      const img = html.match(new RegExp(`<img[^>]*alt="${shot.alt}"[^>]*>`))?.[0];
+      expect(img).toBeDefined();
+      expect(img).toContain('loading="lazy"');
+      expect(img).toContain('width="1400"');
+      expect(html).toContain(`aria-label="Enlarge screenshot: ${shot.caption}"`);
+    }
+    for (const heading of ['Activity log', 'Devices and sessions', 'Access control', 'Privacy and data', 'For developers']) expect(html).toContain(`>${heading}</h3>`);
+    expect(changetrail?.featureGroups?.flatMap(group => group.items)).toHaveLength(19);
+    expect(html).toContain('IP address');
+    expect(html).toContain('30+ active');
+    expect(html).toContain('href="https://github.com/KovalenkoDmytro/ChangeTrail-Activity-Audit-Log"');
+    expect(changetrail?.stack).toContain('PHP 8.1+');
+    expect(JSON.stringify(changetrail)).not.toMatch(/Sentry|ACF|@/);
+  });
+
   it('keeps pages without a gallery working without the screenshots section', async () => {
     for (const project of projects.filter(item => !('gallery' in item))) {
       const html = renderToStaticMarkup(<ThemeProvider theme={theme}>{await ProjectPage({ params: Promise.resolve({ slug: project.slug }) })}</ThemeProvider>);

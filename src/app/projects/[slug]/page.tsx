@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: Props) {
         ? <Box component="section" aria-labelledby="screenshots-title" sx={{ mt: { xs: 6, md: 8 } }}>
             <Typography id="screenshots-title" variant="h2" sx={{ fontSize: { xs: '1.6rem', md: '2rem' } }}>Screenshots</Typography>
             <Typography color="text.secondary" sx={{ mt: 1.5, mb: 4, maxWidth: '70ch' }}>Select a screenshot to enlarge it.</Typography>
-            <ProjectGallery groups={project.gallery} />
+            <ProjectGallery groups={project.gallery} {...project.gallerySize} />
           </Box>
         : project.image && <Box sx={{ position: 'relative', aspectRatio: '16 / 10', maxWidth: 1100, mt: { xs: 6, md: 8 }, border: 1, borderColor: 'divider', borderRadius: 2, overflow: 'hidden', bgcolor: 'background.default' }}>
           <Image src={project.image.src} alt={project.image.alt} fill priority sizes="(max-width: 1199px) calc(100vw - 48px), 1100px" style={{ objectFit: 'cover', objectPosition: 'top' }} />

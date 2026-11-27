@@ -10,13 +10,15 @@ import { findProject, projectPath, type Project } from './projects';
 const featured = [
   { slug: 'estatehub', id: 'estate', note: 'Demo accounts included · No signup required' },
   { slug: 'arcs', id: 'arcs', note: 'Adaptive Rules for Capital Score' },
+  { slug: 'trackflow', id: 'trackflow', note: 'Published on the Shopify App Store' },
+  { slug: 'changetrail', id: 'changetrail', note: 'Published on WordPress.org · 30+ active installations' },
 ] as const;
 
 const projects = featured.map(item => ({ ...item, ...(findProject(item.slug) as Project) }));
 
 export const FeaturedProjects = () => (
   <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0, 1fr))' }, gap: { xs: 3, md: 4 } }}>
-    {projects.map(project => <Box component="article" key={project.id} aria-labelledby={`${project.id}-title`} sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, border: 1, borderColor: 'divider', borderRadius: 2, overflow: 'hidden', bgcolor: 'background.paper' }}>
+    {projects.map(project => <Box component="article" key={project.id} aria-labelledby={`${project.id}-title`} sx={{ '&:last-of-type:nth-of-type(odd)': { gridColumn: { md: '1 / -1' } }, display: 'flex', flexDirection: 'column', minWidth: 0, border: 1, borderColor: 'divider', borderRadius: 2, overflow: 'hidden', bgcolor: 'background.paper' }}>
         {project.image && <Box sx={{ position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', bgcolor: 'background.default', display: 'grid', placeItems: 'center', backgroundImage: 'radial-gradient(ellipse at 50% 100%, rgba(210,252,134,.13), transparent 65%)' }}>
           <Image src={project.image.src} alt={project.image.alt} fill sizes="(max-width: 899px) calc(100vw - 48px), (max-width: 1439px) 50vw, 660px" style={{ objectFit: 'cover', objectPosition: 'top' }} />
         </Box>}

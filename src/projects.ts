@@ -21,6 +21,7 @@ export type Project = {
   features: readonly string[];
   featureGroups?: readonly ProjectFeatureGroup[];
   gallery?: readonly ProjectGalleryGroup[];
+  gallerySize?: { width: number; height: number };
   stack: string;
   role: readonly string[];
   timeline?: string;
@@ -267,25 +268,97 @@ export const projects = [
   {
     slug: 'trackflow',
     name: 'TrackFlow',
+    fullName: 'TrackFlow: Server‑Side Pixels',
     category: 'Shopify app',
     headline: 'Make store activity easier to understand.',
-    card: 'A Shopify app that tracks store conversions server-side and sends them to Google Ads, Meta and GA4. Its dashboard shows event activity and the delivery status of each event.',
-    summary: 'TrackFlow is a Shopify app that collects store events and sends conversion data to advertising and analytics platforms through server-side integrations. It gives merchants a dashboard to manage tracking and inspect event activity and delivery statuses. It is built for Shopify store owners, ecommerce teams and marketers who want to measure campaign results more accurately.',
-    status: 'Published on the Shopify App Store.',
+    card: 'A Shopify app that sends store events to Google Ads, Meta and GA4 from the server, checks purchases against orders and explains failed uploads.',
+    summary: 'TrackFlow is a Shopify app for server-side conversion tracking. It uses a Shopify web pixel to capture product views, carts, searches, checkout steps and purchases, and sends them from the server to Google Ads, the Meta Conversions API and Google Analytics 4. Purchases are checked against real Shopify orders before they are sent.',
+    intro: [
+      'A health score and delivery rate show how tracking is doing. When a platform rejects events, TrackFlow explains why in plain language, so the merchant can fix the problem, mark it resolved or send it to support. TikTok support is planned.',
+    ],
+    status: 'Published on the Shopify App Store. Free to install.',
     url: 'https://apps.shopify.com/trackflow-1',
     action: 'View on Shopify App Store',
+    image: { src: '/works/trackflow.webp', alt: 'TrackFlow overview dashboard showing tracking health and delivery rates for Google Ads, Meta and GA4' },
     features: [
-      'Server-side tracking: collects Shopify events and sends conversions to Google Ads, Meta and Google Analytics 4.',
-      'Analytics dashboard: a chart and table of events with date and period filters.',
-      'Integration control: platform settings, pixel management and event delivery statuses.',
+      'Server-side delivery to Google Ads, the Meta Conversions API and GA4.',
+      'Purchases verified against real Shopify orders before they are sent.',
+      'Health score, delivery rates and plain-language explanations for rejected events.',
     ],
-    stack: 'PHP, Laravel 13, Laravel Octane, MySQL, React, TypeScript, Material UI, Vite, Shopify App Bridge, the Shopify Web Pixels API and Pest, with Sentry for error monitoring.',
+    featureGroups: [
+      {
+        title: 'Event capture',
+        items: [
+          'A strict-context Shopify web pixel extension covers 10 storefront events, mapped to 9 canonical event types such as View Item, Add to Cart, Begin Checkout and Purchase.',
+          'Click IDs from Google, Meta and TikTok (gclid, fbclid, ttclid) are stored first-party so conversions can be attributed later.',
+          'Purchases are verified against real Shopify orders through the GraphQL Admin API, with automatic, enforced or disabled modes and retries.',
+        ],
+      },
+      {
+        title: 'Platform integrations',
+        items: [
+          'Google Ads: click-conversion uploads matched by gclid, with conversion actions created automatically and Purchase set as the primary action.',
+          'Meta: Conversions API delivery with a 7-day click-ID lookback, checked event by event.',
+          'Google Analytics 4: Measurement Protocol events using the GA client ID captured by the pixel, with Key Events created automatically through the Admin API.',
+          'TikTok Events API is planned and shown as coming soon.',
+        ],
+      },
+      {
+        title: 'Merchant dashboard',
+        items: [
+          'Overview with a tracking health score, KPI sparklines, delivery rate and issue cards that can be resolved or sent to support.',
+          'Analytics with single-day and date-range views and per-platform delivery and attribution tables.',
+          'A page per platform with attempts, accepted uploads, failures and the platform’s rejection code for each event.',
+          'Settings with in-app setup guides for each connection.',
+        ],
+      },
+      {
+        title: 'Monitoring, security and privacy',
+        items: [
+          'Health alert emails for stale syncs, failure spikes, broken integrations and queue backlogs, followed by recovery emails.',
+          'The store’s offline access token is encrypted at rest, platform secrets are write-only, and logs and error reports are redacted.',
+          'Embedded admin secured with App Bridge session tokens and security headers.',
+          'All three Shopify GDPR webhooks are handled, anonymising or deleting store and customer data.',
+        ],
+      },
+    ],
+    gallery: [
+      {
+        title: 'Dashboard',
+        description: 'Tracking health, storefront analytics and delivery per platform.',
+        shots: [
+          { src: '/works/trackflow/01-overview-tracking-health.webp', caption: 'Know your tracking is healthy at a glance', alt: 'TrackFlow overview with a tracking health score, KPI sparklines and platform delivery rates' },
+          { src: '/works/trackflow/02-analytics-event-breakdown.webp', caption: 'Every storefront event, counted and broken down', alt: 'TrackFlow analytics page with a breakdown of storefront events from the Shopify web pixel' },
+          { src: '/works/trackflow/03-platform-delivery.webp', caption: 'Server-side delivery to Google Ads, Meta and GA4', alt: 'TrackFlow overview showing the web pixel status and delivery volume per platform' },
+        ],
+      },
+      {
+        title: 'Platforms',
+        description: 'Event-by-event delivery details for each connected platform.',
+        shots: [
+          { src: '/works/trackflow/04-google-ads-uploads.webp', caption: 'See every Google Ads upload and why one failed', alt: 'TrackFlow Google Ads page with upload attempts, accepted uploads and a rejection code' },
+          { src: '/works/trackflow/05-meta-conversions-api.webp', caption: 'Confirm every event reached Meta', alt: 'TrackFlow Meta Conversions API page with delivery by event' },
+          { src: '/works/trackflow/06-ga4-measurement-protocol.webp', caption: 'Send GA4 events from the server', alt: 'TrackFlow Google Analytics 4 page with Measurement Protocol events by type' },
+        ],
+      },
+      {
+        title: 'App Store listing',
+        shots: [
+          { src: '/works/trackflow/07-app-store-promo.webp', caption: 'Store events, sent server-side to ad platforms', alt: 'TrackFlow App Store promotional image showing connections to Google Ads, Meta, GA4 and TikTok' },
+        ],
+      },
+    ],
+    gallerySize: { width: 1600, height: 900 },
+    stack: 'PHP 8.3+, Laravel 13 with Laravel Octane on FrankenPHP, Laravel Actions and spatie/laravel-data; React 19, TypeScript, Material UI styled toward Shopify Polaris, Shopify App Bridge 4, TanStack Query, React Hook Form with Zod, Tailwind CSS 4 and Vite; the Shopify Web Pixels API and GraphQL Admin API; Pest for testing, with Sentry for error monitoring.',
     role: [
-      'Built the Shopify integration and the event-tracking workflow as a full-stack developer.',
-      'Implemented the integrations with Google Ads, Meta and GA4.',
-      'Developed the dashboard for managing the tracking pixel, platform connections and analytics.',
-      'Worked on API authentication, background jobs, event deduplication, testing and deployment.',
+      'Built the app end to end as the sole developer, from the web pixel extension to the merchant dashboard.',
+      'Implemented the Google Ads, Meta Conversions API and GA4 Measurement Protocol integrations, including automatic setup of conversion actions and Key Events.',
+      'Built purchase verification against Shopify orders with retries, background delivery jobs, event deduplication and health alert emails.',
+      'Secured the embedded app with session tokens, encrypted tokens, redacted logs and GDPR webhook handling.',
+      'Deployed with a deploy.sh script over SSH, Supervisor and a Cloudflare cache purge, with a separate staging app.',
     ],
+    timeline: 'Developed from May to November 2026, and launched on the Shopify App Store in July 2026.',
+    numbers: '3 live platform integrations, 10 storefront events and about 516 automated test cases across 68 test files.',
   },
   {
     slug: 'changetrail',
@@ -294,17 +367,98 @@ export const projects = [
     category: 'WordPress plugin',
     headline: 'Know what changed. Keep control of your site.',
     card: 'An open-source WordPress plugin that shows who changed what and when, with before-and-after diffs and filtering by device. It has 30+ active installations.',
-    summary: 'ChangeTrail is an open-source WordPress plugin that helps site owners and agencies see who changed what and when. It captures sign-ins, content edits, user changes and administrative updates, including plugin and theme installs and updates, in a searchable audit log stored in the site’s own database. It is built for WordPress site owners, agencies and freelancers who maintain client sites, especially when several people work on one site.',
+    summary: 'ChangeTrail is an open-source WordPress plugin that shows site owners and agencies who changed what and when. It records sign-ins and failed sign-ins, user and role changes, content edits with a before-and-after view, plugin, theme and core updates, and key settings in a searchable log stored in the site’s own database.',
+    intro: [
+      'Every entry is tied to a device, so the owner can tell people apart even when several of them share one account. The log is private to one owner, can be locked with an extra password, and keeps data for as long as the owner chooses.',
+      'Each entry also stores the IP address, and every device keeps its last IP. IP addresses appear in the log, the Devices tab and the CSV export, and are handled by WordPress’s personal data export and erase tools.',
+    ],
     status: 'Published on WordPress.org · 30+ active installations',
     url: 'https://en-ca.wordpress.org/plugins/kovalenko-admin-change-audit/',
     action: 'View on WordPress.org',
     secondaryLinks: [{ label: 'Source on GitHub', url: 'https://github.com/KovalenkoDmytro/ChangeTrail-Activity-Audit-Log' }],
+    image: { src: '/works/changetrail.webp', alt: 'ChangeTrail activity log showing a new device recognised as a known computer, with session details and coloured user and device labels' },
     features: [
       'Before-and-after changes: see exactly what changed in a post, page, custom field, category or tag.',
       'Device-aware log: name devices and filter events by them to tell activity apart, even on a shared account.',
       'Private log: owner-only access with an optional extra password, configurable retention and CSV export. Data stays in the site’s own database.',
     ],
-    stack: 'PHP 8.1+, the WordPress Plugin API, vanilla JavaScript, HTML/CSS and MySQL/MariaDB via $wpdb, with Sentry for error monitoring.',
+    featureGroups: [
+      {
+        title: 'Activity log',
+        items: [
+          'All field changes from one save are grouped into a single log entry.',
+          'Long text is compared in WordPress’s built-in revisions view.',
+          'Yoast, Rank Math and AIOSEO SEO fields and the page template get readable labels.',
+          'Noisy fields such as SEO scores, page builder data, backup sizes and ping flags are ignored by default. The list is editable and supports * wildcards.',
+          'Plugin and theme updates record the version change from → to, and names are kept when items are deleted.',
+        ],
+      },
+      {
+        title: 'Devices and sessions',
+        items: [
+          'Each entry records the device, so the owner can name computers in the Devices tab and filter the log by device.',
+          'A new device is flagged as probably the same as a known one when their browser fingerprints match.',
+          'Every user and device gets a consistent colour, and clicking an IP address searches the log for it.',
+          'WP-CLI and cron get no device cookies, but WP-CLI actions are still logged.',
+        ],
+      },
+      {
+        title: 'Access control',
+        items: [
+          'Only the owner can see the log. If the owner account is lost, ownership passes to the next administrator automatically.',
+          'An optional extra password unlocks the log for the current login session, for 1, 4, 12 or 24 hours.',
+          'An owner-only settings link on the Plugins screen, and old log page URLs redirect to the new page.',
+        ],
+      },
+      {
+        title: 'Privacy and data',
+        items: [
+          'Each entry stores the IP address, and each device keeps its last IP. They appear in the log, the Devices tab and the CSV export, and are covered by WordPress’s personal data export and erase tools.',
+          'Fields that look like passwords, tokens or keys are shown as “(hidden)”, and post password protection is logged only as On or Off.',
+          'CSV export is protected against spreadsheet formula injection and includes a UTF-8 BOM.',
+          'Uninstalling cleans up every site on a multisite network, respecting each site’s “keep data” setting.',
+        ],
+      },
+      {
+        title: 'For developers',
+        items: [
+          'Filters for retention days, watched options, the access password and the IP address, for sites behind Cloudflare or a proxy.',
+          'Existing entries are converted to the new event format in the background, in batches of 500.',
+          'A build script creates the WordPress.org SVN trunk, the assets and a submission zip.',
+        ],
+      },
+    ],
+    gallery: [
+      {
+        title: 'Activity log',
+        description: 'Searchable history of sign-ins, content edits, updates and settings.',
+        shots: [
+          { src: '/works/changetrail/01-activity-log-overview.webp', caption: 'Every change in one searchable log', alt: 'ChangeTrail activity log with filters and device and IP address columns on a WordPress test site' },
+          { src: '/works/changetrail/02-before-after-changes.webp', caption: 'See exactly what changed, before and after', alt: 'ChangeTrail log entries with before-and-after tables for custom fields, a title and content, with a secret field shown as hidden' },
+          { src: '/works/changetrail/03-session-details-colour-pills.webp', caption: 'Session details and a colour for every user and device', alt: 'ChangeTrail entry expanded to show the session, device ID, fingerprint and user agent, with coloured user and device labels' },
+        ],
+      },
+      {
+        title: 'Devices',
+        description: 'Tell people apart, even when they share one account.',
+        shots: [
+          { src: '/works/changetrail/04-device-and-session-details.webp', caption: 'Know which computer was used for each action', alt: 'ChangeTrail log with device names, browser and operating system, and expanded device details for a failed login' },
+          { src: '/works/changetrail/05-devices-tab-fingerprint.webp', caption: 'Name the computers that use the site', alt: 'ChangeTrail Devices tab with a named device and its browser fingerprint details' },
+          { src: '/works/changetrail/06-log-filtered-by-device.webp', caption: 'Filter the log by device', alt: 'ChangeTrail activity log filtered to a single named device' },
+        ],
+      },
+      {
+        title: 'Settings and access',
+        description: 'Retention, what to log, and who can open the log.',
+        shots: [
+          { src: '/works/changetrail/07-settings-retention-what-to-log.webp', caption: 'Choose how long to keep the log and what to record', alt: 'ChangeTrail settings for log retention, timezone, activity types, device recognition and ignored post types' },
+          { src: '/works/changetrail/08-settings-access-owner-password.webp', caption: 'One owner, an optional extra password', alt: 'ChangeTrail access settings with the log owner, an extra password and how long the log stays unlocked' },
+          { src: '/works/changetrail/09-access-password-lock-screen.webp', caption: 'The log stays locked until the password is entered', alt: 'ChangeTrail lock screen asking for the access password' },
+        ],
+      },
+    ],
+    gallerySize: { width: 1400, height: 782 },
+    stack: 'PHP 8.1+, the WordPress Plugin API, WP_List_Table, WP-Cron, vanilla JavaScript, HTML/CSS and MySQL/MariaDB via $wpdb.',
     role: [
       'Built the plugin end to end as the sole developer.',
       'Used WordPress hooks to capture events, designed custom tables for audit logs and devices, and migrated existing records to a structured event schema in background batches.',

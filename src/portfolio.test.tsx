@@ -15,9 +15,16 @@ describe('Portfolio accessibility and navigation', () => {
     for (const match of html.matchAll(/href="#([^"]+)"/g)) expect(ids.has(match[1])).toBe(true);
   });
 
-  it('renders both featured projects with named headings', () => {
+  it('renders the four featured projects with named headings and preview images', () => {
     expect(html).toContain('id="estate-title"');
     expect(html).toContain('id="arcs-title"');
+    expect(html).toContain('id="trackflow-title"');
+    expect(html.match(/id="trackflow-title"/g)).toHaveLength(1);
+    expect(html).toContain('TrackFlow overview dashboard showing tracking health and delivery rates for Google Ads, Meta and GA4');
+    expect(html).toContain('trackflow.webp');
+    expect(html.match(/id="changetrail-title"/g)).toHaveLength(1);
+    expect(html).toContain('ChangeTrail activity log showing a new device recognised as a known computer, with session details and coloured user and device labels');
+    expect(html).toContain('changetrail.webp');
     expect(html).toContain('EstateHub seller workspace showing appointments and property listings');
     expect(html).toContain('ARCS financial research dashboard showing a company analysis');
     expect(html).not.toMatch(/\bARC\b/);
