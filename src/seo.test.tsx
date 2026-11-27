@@ -7,6 +7,7 @@ import sitemap from './app/sitemap';
 import { theme } from './theme';
 import { profile } from './content';
 import { services } from './services';
+import { projects } from './projects';
 import { profileStructuredData, siteMetadata, siteUrl } from './seo';
 
 describe('Server-rendered SEO', () => {
@@ -15,7 +16,8 @@ describe('Server-rendered SEO', () => {
   it('renders portfolio content visibly before JavaScript runs', () => {
     expect(html).toContain('<main');
     expect(html).toContain('EstateHub');
-    expect(html).toContain('ARC');
+    expect(html).toContain('ARCS');
+    expect(html).toContain('CookNext');
     expect(html).toContain('GrowME Marketing');
     expect(html).toContain('mailto:');
     expect(html).not.toMatch(/style="[^"]*opacity:\s*0(?:;|")/);
@@ -44,6 +46,6 @@ describe('Server-rendered SEO', () => {
     expect(siteMetadata.metadataBase).toEqual(siteUrl);
     expect(siteMetadata.alternates?.canonical).toBe('/');
     expect(robots().sitemap).toBe(new URL('/sitemap.xml', siteUrl).href);
-    expect(sitemap().map(entry => entry.url)).toEqual([siteUrl.href, ...services.map(service => new URL(`/services/${service.slug}`, siteUrl).href)]);
+    expect(sitemap().map(entry => entry.url)).toEqual([siteUrl.href, ...services.map(service => new URL(`/services/${service.slug}`, siteUrl).href), ...projects.map(project => new URL(`/projects/${project.slug}`, siteUrl).href)]);
   });
 });

@@ -87,7 +87,7 @@ Stitch project: https://stitch.withgoogle.com/projects/16486726980484093004
 Reference screenshot and HTML: `.stitch/designs/`. Exact palette, layout and motion rules: `.stitch/DESIGN.md`.
 Generated sample metrics, contact details and experience claims were excluded from the implementation.
 
-Published platform work includes [TrackFlow on the Shopify App Store](https://apps.shopify.com/trackflow-1) and [Kovalenko Admin Change Audit on WordPress.org](https://en-ca.wordpress.org/plugins/kovalenko-admin-change-audit/). Descriptions follow the public listings; no live installation counts or ratings are hardcoded.
+Personal projects (EstateHub, ARCS, TrackFlow, ChangeTrail and CookNext) live in `src/projects.ts` and each has a detail page at `/projects/<slug>`. Published platform work includes [TrackFlow on the Shopify App Store](https://apps.shopify.com/trackflow-1) and [ChangeTrail on WordPress.org](https://en-ca.wordpress.org/plugins/kovalenko-admin-change-audit/). Descriptions follow the public listings; ChangeTrail shows the 30+ active installations reported by WordPress.org; no ratings are hardcoded.
 
 ## Editing
 
@@ -108,7 +108,11 @@ Published platform work includes [TrackFlow on the Shopify App Store](https://ap
 - Client logos: `public/work/`, `src/client-logos.ts` and `src/ClientLogos.tsx`
 - Motion reveals: `src/components.tsx`
 - Project panels: `src/ProjectVisuals.tsx`
-- Published Shopify app and WordPress plugin: `src/PublishedProjects.tsx`
+- Project copy and detail-page content: `src/projects.ts`
+- Featured project cards (EstateHub, ARCS): `src/FeaturedProjects.tsx`
+- Published project cards (TrackFlow, ChangeTrail, CookNext): `src/PublishedProjects.tsx`
+- Project detail route template: `src/app/projects/[slug]/page.tsx`
+- Project screenshot gallery and lightbox: `src/ProjectGallery.tsx`; EstateHub screenshots: `public/works/estatehub/`
 - Base colors: `src/colors.ts`
 - Theme and typography: `src/theme.ts`
 

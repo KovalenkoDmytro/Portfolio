@@ -4,6 +4,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import { App } from './App';
 import { theme } from './theme';
 import { profile } from './content';
+import { projects } from './projects';
 
 describe('Portfolio accessibility and navigation', () => {
   const html = renderToStaticMarkup(<ThemeProvider theme={theme}><App /></ThemeProvider>);
@@ -16,9 +17,21 @@ describe('Portfolio accessibility and navigation', () => {
 
   it('renders both featured projects with named headings', () => {
     expect(html).toContain('id="estate-title"');
-    expect(html).toContain('id="arc-title"');
+    expect(html).toContain('id="arcs-title"');
     expect(html).toContain('EstateHub seller workspace showing appointments and property listings');
-    expect(html).toContain('ARC financial research dashboard showing a company analysis');
+    expect(html).toContain('ARCS financial research dashboard showing a company analysis');
+    expect(html).not.toMatch(/\bARC\b/);
+  });
+
+  it('renders every project card with a read-more link to its detail page', () => {
+    for (const project of projects) {
+      expect(html).toContain(`id="${project.slug === 'estatehub' ? 'estate' : project.slug}-title"`);
+      expect(html).toContain(`href="/projects/${project.slug}"`);
+      expect(html).toContain(`aria-label="Read more about ${project.name}"`);
+    }
+    expect(html).toContain('ChangeTrail');
+    expect(html).not.toContain('Kovalenko Admin Change Audit');
+    expect(html).not.toMatch(/universemt/i);
   });
 
   it('offers contact and the confirmed project destinations', () => {
@@ -27,6 +40,7 @@ describe('Portfolio accessibility and navigation', () => {
     expect(html).toContain('href="https://arcs.dmytro-kovalenko.ca/"');
     expect(html).toContain('href="https://apps.shopify.com/trackflow-1"');
     expect(html).toContain('href="https://en-ca.wordpress.org/plugins/kovalenko-admin-change-audit/"');
+    expect(html).toContain('href="https://cooknext.ca/"');
     expect(html).toContain('Digital marketing agency');
     expect(html).toContain('Software company');
     expect(html).toContain('Ecommerce software company');
