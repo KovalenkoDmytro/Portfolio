@@ -48,6 +48,29 @@ describe('Project detail pages', () => {
     expect(html).toContain('lawyer number');
   });
 
+  it('renders the ARCS gallery with lazy images, enlarge controls and the post-redesign copy', async () => {
+    const arcs = findProject('arcs');
+    const gallery = arcs?.gallery ?? [];
+    expect(gallery.map(group => group.title)).toEqual(['Signed-in app', 'Public pages', 'Phone layout']);
+    expect(gallery[0]?.shots[0]?.src).toBe('/works/arcs/08-overview-dashboard.webp');
+    const shots = gallery.flatMap(group => group.shots);
+    expect(shots).toHaveLength(15);
+    for (const shot of shots) expect(existsSync(join(process.cwd(), 'public', shot.src))).toBe(true);
+    const html = renderToStaticMarkup(<ThemeProvider theme={theme}>{await ProjectPage({ params: Promise.resolve({ slug: 'arcs' }) })}</ThemeProvider>);
+    expect(html).toContain('id="screenshots-title"');
+    for (const shot of shots) {
+      const img = html.match(new RegExp(`<img[^>]*alt="${shot.alt}"[^>]*>`))?.[0];
+      expect(img).toBeDefined();
+      expect(img).toContain('loading="lazy"');
+      expect(html).toContain(`aria-label="Enlarge screenshot: ${shot.caption.replaceAll('&', '&amp;')}"`);
+    }
+    for (const heading of ['Research and scoring', 'Watchlist and portfolio', 'Redesigned interface', 'Plans and limits', 'Data, analytics and deployment', 'Known issues and next steps']) expect(html).toContain(`>${heading}</h3>`);
+    expect(html).toContain('5, 30 or 60 AI requests a day');
+    expect(html).toContain('deploy.sh');
+    expect(html).not.toMatch(/sentry/i);
+    expect(html).not.toContain('/api/tickers');
+  });
+
   it('keeps pages without a gallery working without the screenshots section', async () => {
     for (const project of projects.filter(item => !('gallery' in item))) {
       const html = renderToStaticMarkup(<ThemeProvider theme={theme}>{await ProjectPage({ params: Promise.resolve({ slug: project.slug }) })}</ThemeProvider>);
