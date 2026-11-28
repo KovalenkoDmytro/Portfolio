@@ -121,14 +121,6 @@ describe('Project detail pages', () => {
     expect(JSON.stringify(changetrail)).not.toMatch(/Sentry|ACF|@/);
   });
 
-  it('keeps pages without a gallery working without the screenshots section', async () => {
-    for (const project of projects.filter(item => !('gallery' in item))) {
-      const html = renderToStaticMarkup(<ThemeProvider theme={theme}>{await ProjectPage({ params: Promise.resolve({ slug: project.slug }) })}</ThemeProvider>);
-      expect(html).not.toContain('id="screenshots-title"');
-      expect(html).toContain('Key features');
-    }
-  });
-
   it('returns not-found for an unrecognized project', async () => {
     await expect(ProjectPage({ params: Promise.resolve({ slug: 'not-a-project' }) })).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
   });

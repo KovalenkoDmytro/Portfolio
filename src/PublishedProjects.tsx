@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import ArrowOutward from '@mui/icons-material/ArrowOutward';
@@ -8,9 +9,7 @@ import ArrowForward from '@mui/icons-material/ArrowForward';
 import RestaurantMenu from '@mui/icons-material/RestaurantMenu';
 import { findProject, projectPath, type Project } from './projects';
 
-type Badge = { logo: string; logoAlt: string } | { wordmark: string };
-
-const published: readonly { slug: string; features: readonly string[]; badge: Badge }[] = [
+const published: readonly { slug: string; features: readonly string[]; badge: { wordmark: string } }[] = [
   {
     slug: 'cooknext',
     features: ['Cook storefronts with menus and delivery settings', 'Order time negotiation with push notifications', 'Custom price requests'],
@@ -25,12 +24,14 @@ export const PublishedProjects = () => (
     <Typography variant="overline" color="primary.main">Built, published & maintained</Typography>
     <Typography component="h3" sx={{ fontSize: { xs: '1.6rem', md: '2.1rem' }, letterSpacing: '-.035em', mt: 1.5 }}>Products that go beyond the portfolio.</Typography>
     <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: 720 }}>A local food marketplace I developed and maintain for home cooks and their customers. A practical example of my platform development work.</Typography>
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' }, gap: 3, mt: 4 }}>
+    <Box sx={{ display: 'grid', gap: 3, mt: 4, maxWidth: 720 }}>
       {publishedProjects.map(project => <Box component="article" key={project.slug} aria-labelledby={`${project.slug}-title`} sx={{ p: { xs: 3, md: 4 }, border: 1, borderColor: 'divider', borderRadius: 2, bgcolor: 'background.paper', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-        <Stack direction="row" alignItems="center" sx={{ width: '100%', mb: 3 }}>
-          {'logo' in project.badge
-            ? <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 164, height: 58, px: 2, bgcolor: '#fff', borderRadius: 1.5 }}><Image src={project.badge.logo} alt={project.badge.logoAlt} width={132} height={40} style={{ width: '100%', height: 'auto', maxHeight: 40, objectFit: 'contain' }} /></Box>
-            : <Box aria-hidden="true" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, width: 164, height: 58, px: 2, bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 1.5 }}><RestaurantMenu sx={{ fontSize: 24 }} /><Typography component="span" sx={{ fontWeight: 600, letterSpacing: '-.03em', fontSize: '1.1rem' }}>{project.badge.wordmark}</Typography></Box>}
+        {project.image && <Box sx={{ position: 'relative', width: '100%', aspectRatio: '16 / 10', mb: 3, border: 1, borderColor: 'divider', borderRadius: 1.5, overflow: 'hidden', bgcolor: 'background.default' }}>
+          <Image src={project.image.src} alt={project.image.alt} fill sizes="(max-width: 767px) calc(100vw - 48px), 656px" style={{ objectFit: 'cover', objectPosition: 'top' }} />
+        </Box>}
+        <Stack direction="row" alignItems="center" gap={1.5} sx={{ width: '100%', mb: 3 }}>
+          <Box aria-hidden="true" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, width: 164, height: 58, px: 2, bgcolor: 'primary.main', color: 'primary.contrastText', borderRadius: 1.5 }}><RestaurantMenu sx={{ fontSize: 24 }} /><Typography component="span" sx={{ fontWeight: 600, letterSpacing: '-.03em', fontSize: '1.1rem' }}>{project.badge.wordmark}</Typography></Box>
+          {project.stage && <Chip label={project.stage} size="small" variant="outlined" sx={{ color: 'text.secondary' }} />}
         </Stack>
         <Typography variant="overline" color="primary.main">{project.category}</Typography>
         <Typography id={`${project.slug}-title`} component="h4" sx={{ fontSize: { xs: '1.5rem', md: '1.8rem' }, lineHeight: 1.2, letterSpacing: '-.035em', mt: 1 }}>{project.name}</Typography>

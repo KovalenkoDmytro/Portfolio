@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
 import Container from '@mui/material/Container';
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
@@ -81,6 +82,7 @@ export default async function ProjectPage({ params }: Props) {
       <Stack component="nav" aria-label="Breadcrumb" direction="row" flexWrap="wrap" gap={1} sx={{ mb: 5 }}><Link href="/" color="text.secondary">Home</Link><Typography aria-hidden="true">/</Typography><Link href="/#work" color="text.secondary">Work</Link><Typography aria-hidden="true">/</Typography><Typography aria-current="page">{project.name}</Typography></Stack>
       <Typography variant="overline" color="primary.main">{project.category}</Typography>
       <Typography component="h1" sx={{ fontSize: { xs: '2.75rem', md: '4.5rem' }, letterSpacing: '-.055em', lineHeight: 1.08, maxWidth: 850, mt: 3 }}>{project.name}</Typography>
+      {project.stage && <Chip label={project.stage} size="small" variant="outlined" sx={{ mt: 2, color: 'text.secondary' }} />}
       {project.fullName && <Typography color="text.secondary" sx={{ mt: 1.5 }}>{project.fullName}</Typography>}
       <Typography sx={{ fontSize: { xs: '1.25rem', md: '1.7rem' }, mt: 3, color: 'primary.main' }}>{project.headline}</Typography>
       <Typography color="text.secondary" sx={{ maxWidth: 720, mt: 3 }}>{project.summary}</Typography>

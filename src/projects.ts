@@ -14,6 +14,7 @@ export type Project = {
   summary: string;
   intro?: readonly string[];
   status: string;
+  stage?: string;
   url: string;
   action: string;
   secondaryLinks?: readonly { label: string; url: string }[];
@@ -131,7 +132,7 @@ export const projects = [
         ],
       },
     ],
-    stack: 'PHP 8.4, Laravel 12, Laravel Actions, Inertia.js v3, React 19, TypeScript, MUI v7 with MUI X Date Pickers, Vite, Chart.js, Swiper, MySQL 8.2, Redis 7 for cache and queues, Mapbox GL with Mapbox Search, Laravel Breeze, spatie/laravel-permission, Laravel Telescope, Docker and nginx, and Pest and Vitest with Testing Library, with Sentry for error monitoring.',
+    stack: 'PHP 8.4, Laravel 12, Laravel Actions, Inertia.js v3, React 19, TypeScript, MUI v7 with MUI X Date Pickers, Vite, Chart.js, Swiper, MySQL 8.2, Redis 7 for cache and queues, Mapbox GL with Mapbox Search, Laravel Breeze, spatie/laravel-permission, Laravel Telescope, Docker and nginx, and Pest and Vitest with Testing Library.',
     role: [
       'Built the application as a full-stack developer.',
       'Designed the MySQL data model and kept the deal business logic in dedicated Actions and services.',
@@ -476,14 +477,28 @@ export const projects = [
     card: 'A mobile-first local marketplace where customers order home-cooked food from nearby cooks for pickup or delivery. It is live on the web, and the iOS app is approaching App Store launch.',
     summary: 'CookNext is a mobile-first local marketplace where customers discover nearby home cooks and order meals for pickup or delivery. Cooks get their own storefront, where they manage their menus, prices, availability and incoming orders.',
     status: 'Production-ready on the web and in early user testing. The iOS app is being prepared for App Store launch, and development is ongoing.',
+    stage: 'In beta',
     url: 'https://cooknext.ca/',
     action: 'Visit cooknext.ca',
+    image: { src: '/works/cooknext-public.webp', alt: 'CookNext public kitchen directory with a kitchen name search, food photos and the Sweet Workshop cook with sourdough bread, cupcakes and red velvet cake' },
     features: [
       'Cook storefront: a kitchen page with menu, photos, dish variants, portion sizes and delivery settings.',
       'Orders with time negotiation: the cook confirms or proposes another time, the system tracks statuses, confirmation deadlines and deposits, and the app sends push notifications.',
       'Custom price requests: customers request a dish without a fixed price and receive the cook’s offer.',
     ],
-    stack: 'PHP 8.4, Laravel 13, a REST API, MariaDB, Redis, TypeScript, React, React Router with server-side rendering, Vite, NativePHP for iOS, Firebase Cloud Messaging, Docker and Nginx, with Sentry for error monitoring.',
+    gallery: [
+      {
+        title: 'Customer experience',
+        description: 'Browsing kitchens, a cook’s storefront, a dish page and saved favorites from the customer’s side.',
+        shots: [
+          { src: '/works/cooknext/01-catalog.webp', caption: 'Catalog with search and category filters', alt: 'CookNext catalog with a search bar, category chips and Olena’s Kitchen dish cards with prices and Order buttons' },
+          { src: '/works/cooknext/02-kitchen-storefront.webp', caption: 'Kitchen storefront with approximate pickup area', alt: 'CookNext storefront for Olena’s Kitchen with a banner, rating, description, approximate pickup area map, pickup and delivery options and a dish grid' },
+          { src: '/works/cooknext/03-dish-detail.webp', caption: 'Dish page with price, availability and Add to cart', alt: 'CookNext dish page for cabbage rolls (holubtsi) from $12, with Available and pickup and delivery tags, a description and an Add to cart bar' },
+          { src: '/works/cooknext/04-favorites.webp', caption: 'Saved favorite dishes and kitchens', alt: 'CookNext My favorites page with Dishes and Kitchens tabs, showing borscht, baked pies and pelmeni' },
+        ],
+      },
+    ],
+    stack: 'PHP 8.4, Laravel 13, a REST API, MariaDB, Redis, TypeScript, React, React Router with server-side rendering, Vite, NativePHP for iOS, Firebase Cloud Messaging, Docker and Nginx, with Microsoft Clarity for analytics.',
     role: [
       'Designed the database schema and built the Laravel API as a full-stack developer.',
       'Built the React storefront, the cook dashboard and the order workflow.',

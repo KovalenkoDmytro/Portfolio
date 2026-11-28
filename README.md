@@ -110,7 +110,7 @@ Personal projects (EstateHub, ARCS, TrackFlow, ChangeTrail and CookNext) live in
 - Project panels: `src/ProjectVisuals.tsx`
 - Project copy and detail-page content: `src/projects.ts`
 - Featured project cards (EstateHub, ARCS): `src/FeaturedProjects.tsx`
-- Published project cards (TrackFlow, ChangeTrail, CookNext): `src/PublishedProjects.tsx`
+- Published project card (CookNext): `src/PublishedProjects.tsx`
 - Project detail route template: `src/app/projects/[slug]/page.tsx`
 - Project screenshot gallery and lightbox: `src/ProjectGallery.tsx`; EstateHub screenshots: `public/works/estatehub/`
 - Base colors: `src/colors.ts`
