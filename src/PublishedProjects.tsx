@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import ArrowOutward from '@mui/icons-material/ArrowOutward';
@@ -26,7 +27,7 @@ export const PublishedProjects = () => (
     <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: 720 }}>A local food marketplace I developed and maintain for home cooks and their customers. A practical example of my platform development work.</Typography>
     <Box sx={{ display: 'grid', gap: 3, mt: 4, maxWidth: 720 }}>
       {publishedProjects.map(project => <Box component="article" key={project.slug} aria-labelledby={`${project.slug}-title`} sx={{ p: { xs: 3, md: 4 }, border: 1, borderColor: 'divider', borderRadius: 2, bgcolor: 'background.paper', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-        {project.image && <Box sx={{ position: 'relative', width: '100%', aspectRatio: '16 / 10', mb: 3, border: 1, borderColor: 'divider', borderRadius: 1.5, overflow: 'hidden', bgcolor: 'background.default' }}>
+        {project.image && <Box component="a" href={projectPath(project.slug)} tabIndex={-1} aria-hidden="true" sx={{ position: 'relative', display: 'block', width: '100%', aspectRatio: '16 / 10', mb: 3, border: 1, borderColor: 'divider', borderRadius: 1.5, overflow: 'hidden', bgcolor: 'background.default', '& img': { transition: 'transform .4s ease' }, '&:hover img': { transform: 'scale(1.02)' } }}>
           <Image src={project.image.src} alt={project.image.alt} fill sizes="(max-width: 767px) calc(100vw - 48px), 656px" style={{ objectFit: 'cover', objectPosition: 'top' }} />
         </Box>}
         <Stack direction="row" alignItems="center" gap={1.5} sx={{ width: '100%', mb: 3 }}>
@@ -34,7 +35,7 @@ export const PublishedProjects = () => (
           {project.stage && <Chip label={project.stage} size="small" variant="outlined" sx={{ color: 'text.secondary' }} />}
         </Stack>
         <Typography variant="overline" color="primary.main">{project.category}</Typography>
-        <Typography id={`${project.slug}-title`} component="h4" sx={{ fontSize: { xs: '1.5rem', md: '1.8rem' }, lineHeight: 1.2, letterSpacing: '-.035em', mt: 1 }}>{project.name}</Typography>
+        <Typography id={`${project.slug}-title`} component="h4" sx={{ fontSize: { xs: '1.5rem', md: '1.8rem' }, lineHeight: 1.2, letterSpacing: '-.035em', mt: 1 }}><Link href={project.url || projectPath(project.slug)} target="_blank" rel="noopener noreferrer" color="inherit" underline="hover">{project.name}</Link></Typography>
         <Typography sx={{ mt: 2, fontWeight: 500 }}>{project.headline}</Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>{project.card}</Typography>
         <Box component="ul" sx={{ m: 0, mt: 2.5, mb: 3, pl: 2, '& li': { pl: .5, mb: 1, '&::marker': { color: 'primary.main' } } }}>{project.features.map(feature => <Typography key={feature} component="li" variant="body2" color="text.secondary">{feature}</Typography>)}</Box>
