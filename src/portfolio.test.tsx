@@ -34,7 +34,7 @@ describe('Portfolio accessibility and navigation', () => {
     for (const project of projects) {
       expect(html).toContain(`id="${project.slug === 'estatehub' ? 'estate' : project.slug}-title"`);
       expect(html).toContain(`href="/projects/${project.slug}"`);
-      expect(html).toContain(`aria-label="Read more about ${project.name}"`);
+      expect(html).toMatch(new RegExp(`>Read more(?:<style[^<]*</style>)?<span[^>]*> about ${project.name}</span>`));
     }
     expect(html).toContain('ChangeTrail');
     expect(html).not.toContain('Kovalenko Admin Change Audit');

@@ -8,6 +8,7 @@ import Typography from '@mui/material/Typography';
 import ArrowOutward from '@mui/icons-material/ArrowOutward';
 import ArrowForward from '@mui/icons-material/ArrowForward';
 import RestaurantMenu from '@mui/icons-material/RestaurantMenu';
+import { visuallyHidden } from './a11y';
 import { findProject, projectPath, type Project } from './projects';
 
 const published: readonly { slug: string; features: readonly string[]; badge: { wordmark: string } }[] = [
@@ -43,7 +44,7 @@ export const PublishedProjects = () => (
           <Typography variant="body2" color="text.secondary" sx={{ fontSize: '.75rem', mb: 1 }}>{project.status}</Typography>
           <Stack direction="row" flexWrap="wrap" gap={1}>
             <Button href={project.url} target="_blank" rel="noreferrer" endIcon={<ArrowOutward />}>{project.action}</Button>
-            <Button href={projectPath(project.slug)} color="inherit" endIcon={<ArrowForward />} aria-label={`Read more about ${project.name}`}>Read more</Button>
+            <Button href={projectPath(project.slug)} color="inherit" endIcon={<ArrowForward />}>Read more<Box component="span" sx={visuallyHidden}> about {project.name}</Box></Button>
           </Stack>
         </Box>
       </Box>)}

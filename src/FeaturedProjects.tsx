@@ -9,6 +9,7 @@ import ArrowForward from '@mui/icons-material/ArrowForward';
 import CandlestickChart from '@mui/icons-material/CandlestickChart';
 import RealEstateAgent from '@mui/icons-material/RealEstateAgent';
 import type { SvgIconComponent } from '@mui/icons-material';
+import { visuallyHidden } from './a11y';
 import { findProject, projectPath, type Project } from './projects';
 
 const featured: readonly { slug: string; id: string; note: string; icon?: SvgIconComponent }[] = [
@@ -35,7 +36,7 @@ export const FeaturedProjects = () => (
           <Box sx={{ mt: 'auto' }}>
             <Stack direction="row" flexWrap="wrap" gap={1}>
               <Button href={project.url} target="_blank" rel="noreferrer" endIcon={<ArrowOutward />}>{project.action}</Button>
-              <Button href={projectPath(project.slug)} color="inherit" endIcon={<ArrowForward />} aria-label={`Read more about ${project.name}`}>Read more</Button>
+              <Button href={projectPath(project.slug)} color="inherit" endIcon={<ArrowForward />}>Read more<Box component="span" sx={visuallyHidden}> about {project.name}</Box></Button>
             </Stack>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>{project.note}</Typography>
           </Box>
