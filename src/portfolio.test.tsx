@@ -47,7 +47,7 @@ describe('Portfolio accessibility and navigation', () => {
     expect(html).toContain('href="https://arcs.dmytro-kovalenko.ca/"');
     expect(html).toContain('href="https://apps.shopify.com/trackflow-1"');
     expect(html).toContain('href="https://en-ca.wordpress.org/plugins/kovalenko-admin-change-audit/"');
-    expect(html).toContain('href="https://cooknext.ca/"');
+    expect(html).toContain('href="https://demo.cooknext.ca/"');
     expect(html).toContain('Digital marketing agency');
     expect(html).toContain('Software company');
     expect(html).toContain('Ecommerce software company');
