@@ -5,6 +5,9 @@ import type { NextConfig } from 'next';
 const longCache = [{ key: 'Cache-Control', value: 'public, max-age=31536000, stale-while-revalidate=86400' }];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   async headers() {
     return ['/logos/:path*', '/work/:path*', '/works/:path*', '/developer.webp', '/favicon.svg'].map(source => ({ source, headers: longCache }));
   },
