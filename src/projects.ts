@@ -478,7 +478,7 @@ export const projects = [
     summary: 'CookNext is a mobile-first local marketplace where customers discover nearby home cooks and order meals for pickup or delivery. Cooks get their own storefront, where they manage their menus, prices, availability and incoming orders.',
     status: 'Production-ready on the web and in early user testing. The iOS app is being prepared for App Store launch, and development is ongoing.',
     stage: 'In beta',
-    url: 'https://demo.cooknext.ca/',
+    url: 'https://demo.cooknext.ca/en/kitchens',
     action: 'Visit demo.cooknext.ca',
     image: { src: '/works/cooknext-public.webp', alt: 'CookNext public kitchen directory with a kitchen name search, food photos and the Sweet Workshop cook with sourdough bread, cupcakes and red velvet cake' },
     features: [
